@@ -12,9 +12,6 @@ const app = express()
 const server = http.createServer(app);
 dotenv.config()
 
-//////connection of DB/////////
-DBConnection()
-
 const PORT = Number(process.env.PORT) || 5000;
 const frontendDistDir = path.join(__dirname, "..", "frontend", "dist");
 
@@ -72,11 +69,20 @@ const publishInterval = setInterval(() => {
 }, 60 * 1000);
 publishInterval.unref();
 
-server.listen(PORT, () => console.log(`running on ${PORT}`))
+async function startServer() {
+  await DBConnection();
+  server.listen(PORT, () => console.log(`running on ${PORT}`));
+}
+
 server.on("error", (error) => {
   if (error.code === "EADDRINUSE") {
     console.error(`Port ${PORT} is already in use. Set a different PORT in backend/.env.`);
     return;
   }
   console.error("Server failed to start:", error.message);
+});
+
+startServer().catch((error) => {
+  console.error("Startup failed:", error.message);
+  process.exit(1);
 });

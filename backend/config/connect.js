@@ -1,18 +1,20 @@
 const mongoose = require("mongoose");
 
-const connectionOfDb = () => {
-  mongoose
-    .connect(process.env.MONGO_DB, {
+const connectionOfDb = async () => {
+  const mongoUri = process.env.MONGO_DB || process.env.MONGO_URI;
+
+  if (!mongoUri) {
+    throw new Error("MongoDB connection string is missing. Set MONGO_DB or MONGO_URI.");
+  }
+
+  try {
+    await mongoose.connect(mongoUri, {
       dbName: 'video-course-application',
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    })
-    .then(() => {
-      console.log("Connected to MongoDB");
-    })
-    .catch((err) => {
-      throw new Error(`Could not connect to MongoDB: ${err}`);
     });
+    console.log("Connected to MongoDB");
+  } catch (err) {
+    throw new Error(`Could not connect to MongoDB: ${err.message || err}`);
+  }
 };
 
 module.exports = connectionOfDb;
