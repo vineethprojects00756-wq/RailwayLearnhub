@@ -10,6 +10,7 @@ import { jsPDF } from "jspdf";
 import { Button } from '@mui/material';
 import { motion } from 'framer-motion';
 import { getRealtimeSocket } from '../../../utils/realtimeSocket';
+import { buildApiUrl } from '../../../utils/apiBase';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -40,7 +41,6 @@ const CourseContent = () => {
   const [teacherMessage, setTeacherMessage] = useState('');
   const [chatFeed, setChatFeed] = useState([]);
 
-  const baseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/$/, '');
   const completedModuleIds = completedModule.map((item) => item.sectionId);
 
   const showInfo = (text) => {
@@ -320,7 +320,7 @@ const CourseContent = () => {
                       {videoPath && (
                         <>
                           <Button color='success' className='mx-2' variant="text" size="small"
-                            onClick={() => playVideo(`${baseUrl}${videoPath}`, index)}
+                            onClick={() => playVideo(buildApiUrl(videoPath), index)}
                           >
                             Play Video
                           </Button>
@@ -361,7 +361,7 @@ const CourseContent = () => {
                 <h6>Downloadable Resources</h6>
                 {courseMeta.downloadableFiles.map((file, idx) => (
                   <div key={idx} className="small mb-2">
-                    <a href={`${baseUrl}${file.fileUrl || ''}`} target="_blank" rel="noreferrer">{file.title || `File ${idx + 1}`}</a>
+                    <a href={buildApiUrl(file.fileUrl || '')} target="_blank" rel="noreferrer">{file.title || `File ${idx + 1}`}</a>
                   </div>
                 ))}
               </Card.Body>

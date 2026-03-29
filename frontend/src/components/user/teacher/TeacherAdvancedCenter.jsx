@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Badge, Button, Card, Col, Form, Row, Spinner, Table } from 'react-bootstrap';
 import axiosInstance from '../../common/AxiosInstance';
+import { buildApiUrl } from '../../../utils/apiBase';
 import { getRealtimeSocket } from '../../../utils/realtimeSocket';
 import './TeacherAdvancedCenter.css';
 
@@ -805,7 +806,7 @@ const TeacherAdvancedCenter = ({ defaultSection = 'course' }) => {
           <Card className="h-100">
             <Card.Header>Student Monitoring</Card.Header>
             <Card.Body>
-              <div className="mb-2"><a href={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}/api/user/teacher/students/export`} target="_blank" rel="noreferrer">Export performance CSV</a></div>
+              <div className="mb-2"><a href={buildApiUrl('/api/user/teacher/students/export')} target="_blank" rel="noreferrer">Export performance CSV</a></div>
               <div className="teacher-scroll-list">
                 {students.map((student) => (
                   <div key={student.enrollmentId} className="border rounded p-2 mb-2">
